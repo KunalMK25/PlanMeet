@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-MobiMeet is a single-version, actively developed project. Security fixes
+PlanMeet is a single-version, actively developed project. Security fixes
 are applied to the `main` branch only.
 
 | Version | Supported |
@@ -12,10 +12,10 @@ are applied to the `main` branch only.
 
 ## Scope
 
-MobiMeet has two parts:
+PlanMeet has two parts:
 
 1. The original **Quick Metro planner** (`/`) is a static, client-side-only application: no backend, no database, no accounts. Friend names and stations you type stay in the browser tab and are never sent anywhere except as context for an optional AI request.
-2. The **MobiMeet app** (`/app/`) has a server-side API (one serverless function) and a PostgreSQL database. It stores accounts (email, display name, salted scrypt password hash), group memberships, starting points and preferences, plans, invitations (token hashes only), private agent conversations, shared structured group events, audit events and rate-limit counters. Security measures:
+2. The **PlanMeet app** (`/app/`) has a server-side API (one serverless function) and a PostgreSQL database. It stores accounts (email, display name, salted scrypt password hash), group memberships, starting points and preferences, plans, invitations (token hashes only), private agent conversations, shared structured group events, audit events and rate-limit counters. Security measures:
    * server-side authorisation on every group resource (a non-member cannot tell a group exists: 404), strict input validation, output encoding (no `innerHTML` anywhere in the web app, enforced by a test);
    * opaque session tokens stored only as hashes in an HttpOnly, SameSite cookie (Secure on https); CSRF defence through Origin / `Sec-Fetch-Site` checks; strict Content-Security-Policy and security headers; database-backed rate limits that hold across serverless instances;
    * invitation tokens are random, shown once, stored hashed, expiring, revocable and use-limited; each invited name can be claimed once;
@@ -31,7 +31,7 @@ If you discover a security issue (e.g. an XSS vector in rendered content, a
 way to exfiltrate data via the AI context, a dependency vulnerability),
 please **do not open a public issue**. Instead:
 
-1. Use GitHub's [private vulnerability reporting](https://github.com/KunalMK25/MobiMeet/security/advisories/new)
+1. Use GitHub's [private vulnerability reporting](https://github.com/KunalMK25/PlanMeet/security/advisories/new)
    feature for this repository, **or**
 2. Email the maintainer listed in `package.json`'s `author` field.
 

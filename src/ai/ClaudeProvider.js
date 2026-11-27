@@ -23,6 +23,6 @@ export async function askClaudeWithContext(userMsg, ctx){
   // SECURITY (BuildSpec §9.5 / §15): the browser must never call an LLM provider directly — that needs an API
   // key, and keys must stay server-side. The classic planner therefore uses its data-grounded direct answers and
   // the offline bot (the caller falls back automatically on this error). LLM-assisted answers live in the
-  // authenticated MobiMeet app: POST /api/chat (server-side key, plan-grounded, rate-limited).
-  throw new Error('Live AI is available in the MobiMeet app (sign in); using the offline assistant here.');
+  // authenticated PlanMeet app: POST /api/chat (server-side key, plan-grounded, rate-limited).
+  throw new Error('Live AI is available in the PlanMeet app (sign in); using the offline assistant here.');
 }

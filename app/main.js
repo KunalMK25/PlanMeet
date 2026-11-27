@@ -28,7 +28,7 @@ function drawNav() {
   const here = location.hash.replace(/^#/, '') || '/';
   const link = (href, text, match) => h('a', { href, ...(match && match.test(here) ? { 'aria-current': 'page' } : {}) }, text);
   mount(nav,
-    h('a', { href: '#/', class: 'brand', 'aria-label': 'MobiMeet home' }, logoMark(), h('span', { class: 'brand-name' }, 'Mobi', h('em', {}, 'Meet'))),
+    h('a', { href: '#/', class: 'brand', 'aria-label': 'PlanMeet home' }, logoMark(), h('span', { class: 'brand-name' }, 'Plan', h('em', {}, 'Meet'))),
     user ? [link('#/metro', '🚇 Metro', /^\/(metro|g\/)/), link('#/bike', '🏍️ Bike', /^\/bike/), link('#/profile', 'Profile', /^\/profile/), h('a', { href: '../' }, 'Quick Metro planner'),
       h('span', { class: 'who' }, user.displayName ?? ''),
       h('button', { type: 'button', class: 'link', onclick: async () => { try { await post('/api/auth/logout'); } catch { /* offline */ } ctx.signedOut(); ctx.navigate('/login'); } }, 'Sign out')]
@@ -61,7 +61,7 @@ async function render() {
     if (e.status === 401) { user = null; drawNav(); sessionStorage.setItem('mm.afterLogin', path); ctx.navigate('/login'); return; }
     mount(root, h('div', { class: 'card narrow' }, h('h1', {}, e.status === 404 ? 'Not found' : 'Something went wrong'), h('p', {}, e.status === 404 ? 'That group or page does not exist, or you do not have access.' : e.message), h('a', { href: '#/' }, 'Back to home')));
   }
-  const heading = root.querySelector('h1'); if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: false }); document.title = `${heading.textContent} · MobiMeet`; }
+  const heading = root.querySelector('h1'); if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: false }); document.title = `${heading.textContent} · PlanMeet`; }
 }
 
 const banner = document.getElementById('offline-banner');

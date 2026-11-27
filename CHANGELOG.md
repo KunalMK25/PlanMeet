@@ -7,13 +7,13 @@ and this project uses its own `appVersion` (see `src/config/Version.js`)
 rather than strict SemVer, since it's an application, not a published
 package.
 
-## [Unreleased] — MobiMeet (7.0.0-dev)
+## [Unreleased] — PlanMeet (7.0.0-dev)
 ### Added
-- Multi-user MobiMeet app (`/app/`) with accounts, profiles, groups, secure invitations, participant agents and a coordinator.
+- Multi-user PlanMeet app (`/app/`) with accounts, profiles, groups, secure invitations, participant agents and a coordinator.
 - Transport-agnostic fairness optimiser (Jain index, five strategies, hard limits) with Metro and Bike engines; Bike uses an OSRM-compatible provider, bounded candidate refinement, route geometry and opt-in fuel estimates.
 - Versioned plans, confirmation without overwrite, what-if scenarios, venue discovery, plan-grounded chat, optional server-side LLM features with verified output.
 - Status-driven metro network; **Pink Line Phase 1 (Kalena Agrahara → Tavarekere) operational from 13 Nov 2026** (your instruction; news reports differ by a day — see `DATA_SOURCES.md`), Phase 2 underground excluded until its status is changed in `src/data/network.js`; stable station IDs.
-- Product renamed **MobiMeet** in all user-facing text (technical names such as package, repo and storage keys unchanged).
+- Product renamed to **PlanMeet** everywhere: user-facing text, package name, service-worker cache key (`planmeet-shell-v1`), repository and documentation. Previous names (MetroMeet, MobiMeet) are retired; the password blocklist still rejects passwords based on them.
 - Nearby-venue layer: configurable radius (`VENUE_RADIUS_KM`, per-search selector), many categories incl. clubs/entertainment, distance from the meetup station, de-duplication, overlapping catchments, provenance label (live / cached / bundled snapshot / sample). Bundled OSM-confirmed catalogue of 137 venues (243 candidate places searched; 94 could not be confirmed against OpenStreetMap and were dropped, never guessed — rebuild with `scripts/build-venue-catalogue.mjs`).
 - Accounts: redesigned sign-up/sign-in with inline validation, show/hide password, strength guidance, forgot/reset password (single-use 30-min token; development outbox only until a mail provider is configured, `MAIL_MODE`), profile editing, change password, sign out everywhere, account deletion.
 - Post-login travel-mode screen (Metro / Bike) and separate Metro and Bike planners; a group's mode is fixed at creation and enforced in the UI, API and database.

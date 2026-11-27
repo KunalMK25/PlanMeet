@@ -1,11 +1,11 @@
 # Setup, deployment and operations
 
-Two apps share this repository: the original **Quick Metro planner** (`/`, static, no server, no environment variables) and the **MobiMeet app** (`/app/`, needs the `/api` function and a PostgreSQL database).
+Two apps share this repository: the original **Quick Metro planner** (`/`, static, no server, no environment variables) and the **PlanMeet app** (`/app/`, needs the `/api` function and a PostgreSQL database).
 
 ## Project rules
-* MobiMeet is a **personal/academic project**. It must not use any employer credentials, APIs, repositories or infrastructure, and it must not bypass laptop security tooling. Only personally authorised accounts are used.
+* PlanMeet is a **personal/academic project**. It must not use any employer credentials, APIs, repositories or infrastructure, and it must not bypass laptop security tooling. Only personally authorised accounts are used.
 * Secrets live only in a local, git-ignored `.env` and in Vercel's environment-variable settings — never in Git, chat, logs or screenshots. `.env.example` holds names and placeholders only. A test fails if a secret-shaped string is committed.
-* **Nothing is committed, pushed, merged or deployed without the owner's explicit approval** (commit, push and deploy are separate approvals). The existing production deployment and the `main` branch are preserved until then; work happens on branch `mobimeet-ai`.
+* **Nothing is committed, pushed, merged or deployed without the owner's explicit approval** (commit, push and deploy are separate approvals). The existing production deployment and the `main` branch are preserved until then; work happens on branch `planmeet-ai`.
 * Public OSRM demo = development only; nothing paid is ever selected or activated automatically; deterministic fallbacks exist for every optional service.
 
 ## Run locally (no accounts needed)
@@ -107,7 +107,7 @@ Development: an in-memory outbox (nothing sent). Production: password reset repo
 ## Vercel
 * The existing production site (`https://metromeet-ai.vercel.app`, the static build of the original planner; its page title is still "MetroMeet AI", `/api/health` and `/sw.js` return 404) stays on `main` and is **not changed by a preview deployment**. The original site needed no environment variables, so the Vercel project currently has none of those listed above — add them yourself (Project → Settings → Environment Variables, **Preview** scope first). The local folder is not linked to a Vercel project and the Vercel CLI is not required.
 * `vercel.json`: build `npm run build` → `dist/`, one function `api/index.js` behind `/api/*`, daily cron `/api/maintenance` (needs `CRON_SECRET`), security headers (nosniff, frame deny, strict referrer, HSTS, permissions policy) and a strict CSP on `/app/*`. The build command and output directory of the original deployment are preserved (test-enforced).
-* **Preview first:** pushing the `mobimeet-ai` branch makes Vercel build a preview URL such as `metromeet-ai-git-mobimeet-ai-….vercel.app`; production stays on `main` until you promote or merge.
+* **Preview first:** pushing the `planmeet-ai` branch makes Vercel build a preview URL such as `metromeet-ai-git-planmeet-ai-….vercel.app`; production stays on `main` until you promote or merge.
 
 ### Smoke checklist (preview)
 `/api/health` → register → choose Metro or Bike → create a group with names → open the invitation link in a second browser profile and claim a name → optimise → each participant tells their own agent an update → the others see it → confirm the plan → sign out → open the app offline (shell and saved plan) → DevTools → Application → Service Workers → delete the test account.
@@ -125,7 +125,7 @@ Development: an in-memory outbox (nothing sent). Production: password reset repo
 | `npm run llm:check` fails with a certificate error | the work-laptop package manager intercepts TLS | run `node scripts/llm-check.mjs` directly |
 
 ## Outstanding items
-**Needed from you before a Vercel preview:** (1) your commit name and GitHub no-reply email, and approval to commit (local) — then separate approval to push `mobimeet-ai`; (2) set the Preview environment variables in Vercel (`DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `ROUTING_MODE=estimate`; optionally `GROQ_API_KEY`/`GROQ_MODEL` and the `LLM_MAX_*` values); (3) after the preview builds: run the smoke checklist and open the app once in your own Chrome (Service Workers panel).
+**Needed from you before a Vercel preview:** (1) your commit name and GitHub no-reply email, and approval to commit (local) — then separate approval to push `planmeet-ai`; (2) set the Preview environment variables in Vercel (`DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `ROUTING_MODE=estimate`; optionally `GROQ_API_KEY`/`GROQ_MODEL` and the `LLM_MAX_*` values); (3) after the preview builds: run the smoke checklist and open the app once in your own Chrome (Service Workers panel).
 **Decisions for you:** production Bike routing (estimate vs own OSRM vs Valhalla vs a paid API); whether and when to buy a domain for real email; whether to raise the Groq limits (paid plan); whether to promote the preview to production.
 **Human checks I cannot do:** BMRCL verification of station order, interchanges, Pink Line dates and fares; live venue lookups once Overpass is reachable; a service-worker check in your own browser; a read of the Vercel dashboard (no access from here).
 **Final gates (nothing done):** approval to commit · approval to push (preview) · approval to promote to production.

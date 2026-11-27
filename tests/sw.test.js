@@ -8,7 +8,7 @@ function loadSw({ network = {}, cachedUrls = [] } = {}) {
   const listeners = {}, store = new Map(cachedUrls.map(u => [u, new Response(`cached:${u}`)])), fetched = [];
   const cache = { add: async (u) => { if (network[u] === 'fail') throw new Error('x'); store.set(u, new Response(`pre:${u}`)); }, match: async (req) => store.get(typeof req === 'string' ? req : req.url.replace('http://localhost', '')) ?? store.get(req.url) ?? undefined,
     put: async (req, res) => { store.set(req.url.replace('http://localhost', ''), res); } };
-  const caches = { open: async () => cache, keys: async () => ['mobimeet-shell-v0', 'mobimeet-shell-v1', 'other'], delete: async (k) => { caches.deleted.push(k); return true; }, deleted: [] };
+  const caches = { open: async () => cache, keys: async () => ['planmeet-shell-v0', 'planmeet-shell-v1', 'other'], delete: async (k) => { caches.deleted.push(k); return true; }, deleted: [] };
   const self = { addEventListener: (t, fn) => { listeners[t] = fn; }, skipWaiting: async () => { self.skipped = true; }, clients: { claim: async () => { self.claimed = true; } } };
   const ctx = { self, caches, location: { origin: 'http://localhost' }, URL, Response, Promise, fetch: async (req) => { fetched.push(req.url); if (network.offline) throw new Error('offline'); return new Response('net:' + req.url); } };
   vm.runInNewContext(readFileSync('sw.js', 'utf8'), ctx);
@@ -24,7 +24,7 @@ test('install precaches the shell tolerantly (one failing file does not abort) a
 });
 test('activate removes old caches only, then claims clients', async () => {
   const sw = loadSw(); await sw.dispatch('activate');
-  assert.deepEqual(sw.caches.deleted.sort(), ['mobimeet-shell-v0', 'other']); assert.equal(sw.self.claimed, true);
+  assert.deepEqual(sw.caches.deleted.sort(), ['other', 'planmeet-shell-v0']); assert.equal(sw.self.claimed, true);
 });
 test('API responses, non-GET requests and cross-origin requests are never intercepted or cached', async () => {
   const sw = loadSw();

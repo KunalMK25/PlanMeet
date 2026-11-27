@@ -32,7 +32,7 @@ export function createOsrmProvider({
   minIntervalMs = 1100,          // public-demo fair-use spacing; set 0 for a private server
   cacheTtlMs = 6 * 60 * 60 * 1000,
   now = () => Date.now(),
-  userAgent = 'MobiMeet-dev/0.1',
+  userAgent = 'PlanMeet-dev/0.1',
   extraHeaders = {},             // e.g. an API-key header for a hosted OSRM-compatible gateway (server-side only)
 } = {}) {
   if (typeof fetchImpl !== 'function') throw new DomainError(ErrorCode.INVALID_INPUT, 'fetch implementation required');

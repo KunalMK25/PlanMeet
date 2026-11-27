@@ -1,7 +1,7 @@
-// MobiMeet service worker — offline app shell only.
+// PlanMeet service worker — offline app shell only.
 // • Static files: stale-while-revalidate with a cache fallback (so the shell and the classic planner open offline).
 // • /api/*: NEVER cached here (responses are private). Saved plans live in localStorage (see app/offline.js).
-const CACHE = 'mobimeet-shell-v1';
+const CACHE = 'planmeet-shell-v1';
 const SHELL = ['/app/', '/app/index.html', '/app/app.css', '/app/main.js', '/app/api.js', '/app/dom.js', '/app/format.js', '/app/offline.js', '/app/origin.js', '/app/metroGeometry.js',
   '/app/views/auth.js', '/app/views/modeSelect.js', '/app/views/chat.js', '/src/config/Limits.js', '/app/views/coordination.js', '/app/views/dashboard.js', '/app/views/group.js', '/app/views/join.js', '/app/views/mapCanvas.js', '/app/views/metroMap.js', '/app/views/originPicker.js', '/app/views/plan.js', '/app/views/prefs.js', '/app/views/profile.js', '/app/views/whatif.js', '/'];
 

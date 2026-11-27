@@ -10,7 +10,7 @@ import { DomainError, ErrorCode } from '../domain/errors.js';
 export const BENGALURU_VIEWBOX = '77.30,13.25,77.90,12.70'; // left,top,right,bottom
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
-export function createGeocoder({ fetchImpl = globalThis.fetch, endpoint = 'https://nominatim.openstreetmap.org/search', minIntervalMs = 1100, timeoutMs = 8000, cacheTtlMs = 24 * 3600e3, now = Date.now, userAgent = 'MobiMeet-dev/0.1' } = {}) {
+export function createGeocoder({ fetchImpl = globalThis.fetch, endpoint = 'https://nominatim.openstreetmap.org/search', minIntervalMs = 1100, timeoutMs = 8000, cacheTtlMs = 24 * 3600e3, now = Date.now, userAgent = 'PlanMeet-dev/0.1' } = {}) {
   const cache = new Map();
   let last = 0;
   return {

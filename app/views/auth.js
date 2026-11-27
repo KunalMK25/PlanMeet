@@ -85,7 +85,7 @@ export function renderLogin(root, ctx) {
     title: 'Welcome back', sub: 'Sign in to plan your next meetup.', submitLabel: 'Sign in', busyLabel: 'Signing in…', fields: [email, pw],
     extra: notice ? h('p', { class: 'banner good', role: 'status' }, notice) : null,
     onSubmit: async () => { const r = await post('/api/auth/login', { email: email.input.value.trim(), password: pw.input.value }); announce(`Signed in as ${r.user.displayName}`); await ctx.signedIn(r.user); },
-    footer: h('p', { class: 'alt' }, h('a', { href: '#/forgot' }, 'Forgot your password?'), h('br'), 'New to MobiMeet? ', h('a', { href: '#/register' }, 'Create an account')),
+    footer: h('p', { class: 'alt' }, h('a', { href: '#/forgot' }, 'Forgot your password?'), h('br'), 'New to PlanMeet? ', h('a', { href: '#/register' }, 'Create an account')),
   });
   page(root, form); email.input.focus();
 }

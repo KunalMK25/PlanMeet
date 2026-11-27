@@ -8,8 +8,8 @@ const cfg = (env) => loadConfig({ APP_BASE_URL: 'http://localhost:3000', ...env 
 const ok = (b) => ({ ok: true, status: 200, json: async () => b });
 
 test('production-like detection: https and not localhost', () => {
-  assert.equal(isProductionLike('https://mobimeet.example'), true);
-  for (const u of ['http://localhost:3000', 'https://localhost', 'http://mobimeet.example', 'https://app.localhost', 'garbage']) assert.equal(isProductionLike(u), false, u);
+  assert.equal(isProductionLike('https://planmeet.example'), true);
+  for (const u of ['http://localhost:3000', 'https://localhost', 'http://planmeet.example', 'https://app.localhost', 'garbage']) assert.equal(isProductionLike(u), false, u);
   assert.equal(isPublicDemo('https://router.project-osrm.org'), true); assert.equal(isPublicDemo('https://osrm.internal.example'), false);
 });
 test('development: the public demo is allowed and labelled "demo"', () => {
@@ -17,15 +17,15 @@ test('development: the public demo is allowed and labelled "demo"', () => {
   assert.equal(r.status, 'demo'); assertProvider('roadRouting', r.provider);
 });
 test('production-like + public demo → refused with a clear error, never silently used', async () => {
-  const c = cfg({ APP_BASE_URL: 'https://mobimeet.example' });
+  const c = cfg({ APP_BASE_URL: 'https://planmeet.example' });
   const r = createRoutingProvider(c.routing, { appBaseUrl: c.appBaseUrl });
   assert.equal(r.status, 'disabled'); assert.equal(r.provider.name, 'disabled');
   await assert.rejects(r.provider.matrix([], []), /development-only/);
-  const forced = cfg({ APP_BASE_URL: 'https://mobimeet.example', ALLOW_PUBLIC_OSRM_IN_PRODUCTION: 'true' });
+  const forced = cfg({ APP_BASE_URL: 'https://planmeet.example', ALLOW_PUBLIC_OSRM_IN_PRODUCTION: 'true' });
   assert.equal(createRoutingProvider(forced.routing, { appBaseUrl: forced.appBaseUrl }).status, 'demo');   // only with an explicit opt-in
 });
 test('production with its own OSRM: configured, no enforced spacing when set to 0, API key sent as a server-side header', async () => {
-  const c = cfg({ APP_BASE_URL: 'https://mobimeet.example', ROUTING_PROVIDER_URL: 'https://osrm.internal.example', ROUTING_MIN_INTERVAL_MS: '0', ROUTING_API_KEY: 'k123' });
+  const c = cfg({ APP_BASE_URL: 'https://planmeet.example', ROUTING_PROVIDER_URL: 'https://osrm.internal.example', ROUTING_MIN_INTERVAL_MS: '0', ROUTING_API_KEY: 'k123' });
   assert.equal(c.routing.minIntervalMs, 0);
   let seen; const r = createRoutingProvider(c.routing, { appBaseUrl: c.appBaseUrl, fetchImpl: async (u, o) => { seen = { u, h: o.headers }; return ok({ code: 'Ok', routes: [{ distance: 1000, duration: 60 }] }); } });
   assert.equal(r.status, 'configured');
@@ -37,7 +37,7 @@ test('production with its own OSRM: configured, no enforced spacing when set to 
 });
 test('a deliberately disabled provider fails the Bike optimisation loudly (config error), unlike a transient outage which degrades', async () => {
   const { makeEnv } = await import('./helpers.js');
-  const env = await makeEnv({ routing: createRoutingProvider(cfg({ APP_BASE_URL: 'https://mobimeet.example' }).routing, { appBaseUrl: 'https://mobimeet.example' }).provider });
+  const env = await makeEnv({ routing: createRoutingProvider(cfg({ APP_BASE_URL: 'https://planmeet.example' }).routing, { appBaseUrl: 'https://planmeet.example' }).provider });
   const { owner, group } = await env.team({ mode: 'BIKE', origins: [{ lat: 12.9, lon: 77.55 }, { lat: 12.99, lon: 77.62 }] });
   assert.equal(await env.code(env.plans.requestOptimization(owner, group.id)), 'PROVIDER_UNAVAILABLE');
   assert.equal((await env.groups.getGroup(owner, group.id)).status, 'open');   // group restored, request recorded as failed
@@ -46,7 +46,7 @@ test('a deliberately disabled provider fails the Bike optimisation loudly (confi
 test('health reports the routing status without revealing any URL', async () => {
   const { createPgliteDb } = await import('../src/db/client.js'); const { migrate } = await import('../src/db/migrate.js'); const { createApp } = await import('../src/api/app.js');
   const db = await createPgliteDb(); await migrate(db);
-  for (const [env, expected] of [[{}, 'demo'], [{ APP_BASE_URL: 'https://mobimeet.example' }, 'disabled'], [{ APP_BASE_URL: 'https://mobimeet.example', ROUTING_PROVIDER_URL: 'https://osrm.internal.example' }, 'configured']]) {
+  for (const [env, expected] of [[{}, 'demo'], [{ APP_BASE_URL: 'https://planmeet.example' }, 'disabled'], [{ APP_BASE_URL: 'https://planmeet.example', ROUTING_PROVIDER_URL: 'https://osrm.internal.example' }, 'configured']]) {
     const app = await createApp({ db, config: cfg(env) });
     const r = await app.handle({ method: 'GET', path: '/api/health', headers: {} });
     assert.deepEqual(JSON.parse(r.body), { ok: true, routing: expected }); assert.ok(!r.body.includes('osrm'));
@@ -60,7 +60,7 @@ import { haversineKm } from '../src/utils/geometry.js';
 import { buildAgentInput } from '../src/domain/participant.js';
 
 test('ROUTING_MODE=estimate is an explicit opt-in, works with no service, and is reported as "estimate"', async () => {
-  const c = cfg({ APP_BASE_URL: 'https://mobimeet.example', ROUTING_MODE: 'estimate' });
+  const c = cfg({ APP_BASE_URL: 'https://planmeet.example', ROUTING_MODE: 'estimate' });
   const r = createRoutingProvider(c.routing, { appBaseUrl: c.appBaseUrl, fetchImpl: async () => { throw new Error('no network may be used'); } });
   assert.equal(r.status, 'estimate'); assert.equal(r.provider.estimated, true);
   assert.equal(createRoutingProvider(cfg({ ROUTING_MODE: 'banana' }).routing, {}).status, 'disabled');   // typos fail closed, never silently fall back

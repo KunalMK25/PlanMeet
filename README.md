@@ -1,7 +1,7 @@
-# 🚇🏍️ MobiMeet
+# 🚇🏍️ PlanMeet
 
 **Personalised group meetup planning for Bengaluru — by Metro or by bike.**
-Everyone starts somewhere different. MobiMeet finds the meetup location where **nobody has to travel unfairly far**, shows each person's route, time and cost, explains *why* it chose that spot, and lets the group compare alternatives and "what-if" scenarios before confirming.
+Everyone starts somewhere different. PlanMeet finds the meetup location where **nobody has to travel unfairly far**, shows each person's route, time and cost, explains *why* it chose that spot, and lets the group compare alternatives and "what-if" scenarios before confirming.
 
 It grew out of the original single-device Metro planner (still available at `/` as the **Quick Metro planner**, unchanged in behaviour) into a multi-user application: accounts, secure invitations, two transport modes, road-network routing, a deterministic fairness optimiser, venue discovery and optional LLM assistance that is never allowed to touch the numbers.
 
@@ -37,7 +37,7 @@ No accounts or keys are needed locally: the dev server uses an embedded PostgreS
 | [`API_DOCUMENTATION.md`](API_DOCUMENTATION.md) | every endpoint, error codes, result shapes |
 | [`DEPLOYMENT.md`](DEPLOYMENT.md) | local setup, environment variables, Neon database, routing and email options, AI cost controls, Vercel preview steps |
 | [`DATA_SOURCES.md`](DATA_SOURCES.md) | metro, map, routing and venue sources, verification status |
-| [`MobiMeet_AI_Build_Spec_v2.0.md`](MobiMeet_AI_Build_Spec_v2.0.md) | the product/engineering specification |
+| [`PlanMeet_AI_Build_Spec_v2.0.md`](PlanMeet_AI_Build_Spec_v2.0.md) | the product/engineering specification |
 | `docs/*.md` | original planner design docs (algorithms, renderer, places, diagnostics, performance) |
 
 ## Honest limitations and next steps

@@ -33,7 +33,7 @@ export function createOverpassProvider({ fetchImpl = globalThis.fetch, endpoint 
       let res;
       for (let attempt = 0; attempt < 2; attempt++) {       // one bounded retry: the public instance is often at capacity
         const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), timeoutMs);
-        try { res = await fetchImpl(url, { signal: ctl.signal, headers: { 'User-Agent': 'MobiMeet-dev/0.1', Accept: 'application/json' } }); }
+        try { res = await fetchImpl(url, { signal: ctl.signal, headers: { 'User-Agent': 'PlanMeet-dev/0.1', Accept: 'application/json' } }); }
         finally { clearTimeout(timer); }
         if (res.status !== 429 && res.status < 500) break;
         if (attempt === 0 && retryDelayMs) await new Promise(rr => setTimeout(rr, retryDelayMs));

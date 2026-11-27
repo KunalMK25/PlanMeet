@@ -14,7 +14,7 @@ import { consume } from '../services/rateLimit.js';
 import { reserveLlmCall, DEFAULT_LLM_BUDGET, LLM_TOKEN_ESTIMATE } from '../services/llmBudget.js';
 import { DomainError, ErrorCode } from '../domain/errors.js';
 
-const SYSTEM = (facts) => `You are MobiBot inside MobiMeet, a group meetup planner for Bengaluru. Answer questions about THIS group's plan using ONLY the JSON below. Never invent numbers, stations or routes; if the data does not contain the answer, say so. Do not perform routing, fare or fairness calculations. Keep replies short.\n\nPlan data:\n${facts}`;
+const SYSTEM = (facts) => `You are PlanBot inside PlanMeet, a group meetup planner for Bengaluru. Answer questions about THIS group's plan using ONLY the JSON below. Never invent numbers, stations or routes; if the data does not contain the answer, say so. Do not perform routing, fare or fairness calculations. Keep replies short.\n\nPlan data:\n${facts}`;
 
 const phraseCache = new Map();
 export function createChatService({ db, groups, plans, config, llm = createLlm(config?.llm ?? {}), clock = Date.now }) {

@@ -42,4 +42,4 @@ createServer(async (req, res) => {
     const buf = await readFile(join(root, p));
     res.writeHead(200, { 'Content-Type': types[extname(p)] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' }).end(buf);
   } catch (e) { res.writeHead(e.code === 'ENOENT' ? 404 : 500).end(e.code === 'ENOENT' ? 'not found' : 'error'); }
-}).listen(port, '127.0.0.1', () => console.log(`MobiMeet dev server → http://localhost:${port}/app/  (classic planner: http://localhost:${port}/)`));
+}).listen(port, '127.0.0.1', () => console.log(`PlanMeet dev server → http://localhost:${port}/app/  (classic planner: http://localhost:${port}/)`));

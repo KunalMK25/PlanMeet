@@ -1,12 +1,12 @@
 # Architecture
 
-MobiMeet grew out of the original single-device Metro planner without replacing it: the original single-device planner (`/`, `src/main.js`) is untouched in behaviour, and a new authenticated multi-user app (`/app/`) plus a serverless API sit on the same domain and share the same routing and optimisation code.
+PlanMeet grew out of the original single-device Metro planner without replacing it: the original single-device planner (`/`, `src/main.js`) is untouched in behaviour, and a new authenticated multi-user app (`/app/`) plus a serverless API sit on the same domain and share the same routing and optimisation code.
 
 ```
 Browser                                    Server (Vercel function api/index.js  |  scripts/dev-server.mjs)
 ┌───────────────────────────┐             ┌───────────────────────────────────────────────────────────┐
 │ /        classic planner  │             │ api/http.js   pipeline: size → CSRF/origin → session → route │
-│ /app/    MobiMeet web app │──fetch /api─▶ api/routes.js thin handlers (no business logic)            │
+│ /app/    PlanMeet web app │──fetch /api─▶ api/routes.js thin handlers (no business logic)            │
 │  app/*.js (no innerHTML)  │             │ services/     auth · groups · plans · what-if · retention   │
 │  sw.js    offline shell   │             │ agents/       participant agent · coordinator               │
 └───────────────────────────┘             │ optimizer/    fairness · strategies · metro engine          │

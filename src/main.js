@@ -190,7 +190,7 @@ window.APP_VERSION = APP_VERSION;
 // ── Boot ──────────────────────────────────────────────────────
 window.addEventListener('load', async () => {
   resize();
-  Logger.info('App', `MobiMeet ${APP_VERSION.appVersion} booted`, { buildDate: APP_VERSION.buildDate });
+  Logger.info('App', `PlanMeet ${APP_VERSION.appVersion} booted`, { buildDate: APP_VERSION.buildDate });
 
   if (DEBUG && FEATURE_FLAGS.DIAGNOSTICS) {
     const { Diagnostics } = await import('./diagnostics/Diagnostics.js');

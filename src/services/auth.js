@@ -64,7 +64,7 @@ export function createAuthService({ db, clock = Date.now, mailer = null, resetUr
           await t.query('INSERT INTO password_resets (user_id, token_hash, expires_at) VALUES ($1,$2,$3)', [u.id, sha256hex(token), new Date(clock() + RESET_TOKEN_TTL_MS)]);
           await audit(t, { actorId: u.id, type: 'password.reset_requested' });
         });
-        try { await mailer.send({ to: u.email, subject: 'Reset your MobiMeet password', text: `Hi ${u.display_name},\n\nUse this link within 30 minutes to choose a new password:\n${resetUrl(token)}\n\nIf you did not ask for this, you can ignore this email — your password stays the same.` }); }
+        try { await mailer.send({ to: u.email, subject: 'Reset your PlanMeet password', text: `Hi ${u.display_name},\n\nUse this link within 30 minutes to choose a new password:\n${resetUrl(token)}\n\nIf you did not ask for this, you can ignore this email — your password stays the same.` }); }
         catch { /* delivery failure is not revealed to the requester */ }
       }
       return { ok: true };

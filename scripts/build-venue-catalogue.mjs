@@ -8,7 +8,7 @@ import { acceptResult } from '../src/venues/catalogueBuild.js';
 import { BENGALURU_VIEWBOX } from '../src/geo/geocoder.js';
 import { dedupeVenues } from '../src/venues/core.js';
 
-const UA = 'MobiMeet-dev/0.1 (one-off venue snapshot build)';
+const UA = 'PlanMeet-dev/0.1 (one-off venue snapshot build)';
 const CACHE = '.data/venue-lookup-cache.json';
 mkdirSync('.data', { recursive: true });
 const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, 'utf8')) : {};

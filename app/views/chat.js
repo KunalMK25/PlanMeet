@@ -5,7 +5,7 @@ import { post } from '../api.js';
 export function renderChat({ gid }) {
   const log = h('div', { class: 'chat-log', role: 'log', 'aria-live': 'polite', 'aria-label': 'Assistant conversation' });
   const input = h('input', { type: 'text', maxlength: '500', autocomplete: 'off', placeholder: 'e.g. Why this location? Who travels the longest?' });
-  const add = (who, text, meta) => log.append(h('div', { class: `msg ${who}` }, h('strong', {}, who === 'me' ? 'You' : 'MobiBot'), h('p', {}, text), meta ? h('span', { class: 'hint' }, meta) : null));
+  const add = (who, text, meta) => log.append(h('div', { class: `msg ${who}` }, h('strong', {}, who === 'me' ? 'You' : 'PlanBot'), h('p', {}, text), meta ? h('span', { class: 'hint' }, meta) : null));
   const send = async (e) => {
     e.preventDefault(); const q = input.value.trim(); if (!q) return; input.value = ''; add('me', q);
     try { const r = await post('/api/chat', { groupId: gid, message: q }); add('bot', r.reply, r.source === 'deterministic' ? 'Answered from your plan data' : r.source === 'llm' ? 'AI-generated · figures outside your plan data are unverified' : ''); }

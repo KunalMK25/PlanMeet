@@ -62,8 +62,8 @@ test('auth: HttpOnly SameSite cookie, session works, logout revokes, junk cookie
   assert.equal((await client()('POST', '/api/auth/login', { email: user.email, password: 'wrong wrong wrong' })).status, 401);
 });
 test('cookies are Secure when the app URL is https', async () => {
-  const sec = await createApp({ db, config: loadConfig({ APP_BASE_URL: 'https://mobimeet.example' }), providers: { roadRouting: fakeRouting() } });
-  const r = await sec.handle({ method: 'POST', path: '/api/auth/register', body: { email: `s${++seq}@example.test`, password: 'correct horse battery', displayName: 'S' }, ip: 'x', headers: { 'content-type': 'application/json', origin: 'https://mobimeet.example' } });
+  const sec = await createApp({ db, config: loadConfig({ APP_BASE_URL: 'https://planmeet.example' }), providers: { roadRouting: fakeRouting() } });
+  const r = await sec.handle({ method: 'POST', path: '/api/auth/register', body: { email: `s${++seq}@example.test`, password: 'correct horse battery', displayName: 'S' }, ip: 'x', headers: { 'content-type': 'application/json', origin: 'https://planmeet.example' } });
   assert.match(r.headers['Set-Cookie'], /; Secure/);
 });
 test('CSRF defences: cross-origin / cross-site / wrong content-type are rejected; GET is unaffected', async () => {

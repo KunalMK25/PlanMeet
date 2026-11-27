@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * verify.js — static verification for MobiMeet's module graph.
+ * verify.js — static verification for PlanMeet's module graph.
  * Checks, without needing a browser or bundler:
  *   1. Every .js file under src/ parses (no syntax errors).
  *   2. Every relative import resolves to a real file.

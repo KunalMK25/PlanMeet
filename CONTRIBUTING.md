@@ -1,4 +1,4 @@
-# Contributing to MobiMeet
+# Contributing to PlanMeet
 
 Thanks for considering a contribution! This project intentionally stays
 small, build-tool-free, and dependency-light — please read the notes below
@@ -7,8 +7,8 @@ before opening a PR so your change fits the project's grain.
 ## Getting started
 
 ```bash
-git clone https://github.com/<your-username>/MobiMeet.git
-cd MobiMeet
+git clone https://github.com/<your-username>/PlanMeet.git
+cd PlanMeet
 npm install
 npm run dev      # http://localhost:3000
 npm run verify    # check imports/exports/circular deps before you start

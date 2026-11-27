@@ -143,7 +143,7 @@ async function invitationsCard(gid, ctx, reload) {
         const link = `${location.origin}${location.pathname}#/join/${r.token}`;
         out.replaceChildren(h('p', {}, 'Share this link — it is shown only once:'), h('input', { type: 'text', readonly: true, value: link, 'aria-label': 'Invitation link', onfocus: (e) => e.target.select() }),
           h('button', { type: 'button', class: 'secondary', onclick: async () => { try { await navigator.clipboard.writeText(link); announce('Link copied'); } catch { announce('Select the link and copy it manually'); } } }, 'Copy link'),
-          navigator.share ? h('button', { type: 'button', class: 'secondary', onclick: () => navigator.share({ title: 'Join my meetup on MobiMeet', url: link }).catch(() => {}) }, 'Share…') : null,
+          navigator.share ? h('button', { type: 'button', class: 'secondary', onclick: () => navigator.share({ title: 'Join my meetup on PlanMeet', url: link }).catch(() => {}) }, 'Share…') : null,
           h('p', { class: 'hint' }, 'One link for everyone. Each invited person picks their own name when they open it; each name can be claimed once, and you can release a place that was claimed by the wrong person.'));
       } catch (e) { err.textContent = e.message; }
     } }, 'Create invitation link'), err, out,

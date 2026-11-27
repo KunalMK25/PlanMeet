@@ -111,11 +111,11 @@ test('env check explains the mail situation without leaking anything', () => {
 test('real email (Resend adapter): only active with key + valid sender; sends once, only on 2xx; never leaks the key; outbox stays dev-only', async () => {
   const calls = [];
   const ok = async (url, o) => { calls.push({ url, o }); return { ok: true, status: 200, json: async () => ({ id: 'x' }) }; };
-  const m = createMailer({ mode: 'resend', resend: { apiKey: 're_TESTKEY123', from: 'MobiMeet <no-reply@example.test>' }, fetchImpl: ok });
+  const m = createMailer({ mode: 'resend', resend: { apiKey: 're_TESTKEY123', from: 'PlanMeet <no-reply@example.test>' }, fetchImpl: ok });
   assert.equal(m.mode, 'resend'); assert.equal(m.enabled, true);
   await m.send({ to: 'a@example.test', subject: 'S', text: 'T' });
   assert.equal(calls.length, 1); assert.equal(calls[0].url, 'https://api.resend.com/emails'); assert.equal(calls[0].o.headers.Authorization, 'Bearer re_TESTKEY123');
-  assert.deepEqual(JSON.parse(calls[0].o.body), { from: 'MobiMeet <no-reply@example.test>', to: ['a@example.test'], subject: 'S', text: 'T' });
+  assert.deepEqual(JSON.parse(calls[0].o.body), { from: 'PlanMeet <no-reply@example.test>', to: ['a@example.test'], subject: 'S', text: 'T' });
   // refused / unreachable → rejects (so callers never report "sent"), and the key is not in the error or the log
   const logs = [];
   const refuse = createMailer({ mode: 'resend', resend: { apiKey: 're_TESTKEY123', from: 'no-reply@example.test' }, fetchImpl: async () => ({ ok: false, status: 403 }), log: (e) => logs.push(e) });

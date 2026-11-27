@@ -7,7 +7,7 @@ export const PASSWORD = Object.freeze({ min: 10, max: 200 });
 
 const COMMON = new Set(['password', 'password1', 'password123', 'passw0rd123', 'qwertyuiop', 'qwerty123456', 'qwertyuiopasdf', '1234567890', '12345678910', '0123456789', '1q2w3e4r5t', 'iloveyou123',
   'letmein1234', 'welcome1234', 'welcome123', 'admin12345', 'administrator', 'abcdefghij', 'abcd123456', 'abc1234567', 'monkey1234', 'dragon1234', 'football123', 'baseball123', 'princess123',
-  'changeme123', 'trustno1234', 'bangalore123', 'bengaluru123', 'mobimeet123', 'metromeet123', 'india12345', 'india123456', 'sunshine123', 'superman123', 'master12345', 'shadow12345']);
+  'changeme123', 'trustno1234', 'bangalore123', 'bengaluru123', 'mobimeet123', 'metromeet123', 'planmeet123', 'india12345', 'india123456', 'sunshine123', 'superman123', 'master12345', 'shadow12345']);
 
 const squash = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
 

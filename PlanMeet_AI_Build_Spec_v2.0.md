@@ -1,16 +1,16 @@
-# MOBIMEET AI — COMPLETE BUILD SPECIFICATION
+# PLANMEET AI — COMPLETE BUILD SPECIFICATION
 **Document type:** Product, Architecture, Engineering and Implementation Source of Truth  
 **Version:** 2.0  
 **Date:** 13 November 2026  
-**Project:** MobiMeet AI (evolution of MetroMeet AI)  
-**Existing baseline repository:** https://github.com/KunalMK25/MobiMeet  
+**Project:** PlanMeet AI (evolution of PlanMeet AI)  
+**Existing baseline repository:** https://github.com/KunalMK25/PlanMeet  
 **Existing deployment:** https://metromeet-ai.vercel.app/
 
 ---
 
 ## 0. Purpose and Authority
 
-This document defines the product, constraints, architecture, implementation expectations, acceptance criteria and delivery process for evolving MetroMeet AI into **MobiMeet AI**.
+This document defines the product, constraints, architecture, implementation expectations, acceptance criteria and delivery process for evolving PlanMeet AI into **PlanMeet AI**.
 
 This file is the primary project specification for Claude Code. The GitHub repository is the source of truth for actual code, dependencies, existing functionality, data structures, tests and deployment configuration.
 
@@ -21,7 +21,7 @@ This file is the primary project specification for Claude Code. The GitHub repos
 3. **Official external sources:** current BMRCL metro information, map/routing provider documentation and framework/API documentation.
 4. **Implementation decisions:** choose the simplest maintainable option consistent with the above and document material decisions.
 
-Do not assume a feature exists merely because it is described here. Inspect the repository and classify each feature as implemented, partial, missing, broken or requiring replacement. Do not discard working MetroMeet functionality without a documented technical reason.
+Do not assume a feature exists merely because it is described here. Inspect the repository and classify each feature as implemented, partial, missing, broken or requiring replacement. Do not discard working PlanMeet functionality without a documented technical reason.
 
 ### Mandatory instructions for Claude Code
 
@@ -43,9 +43,9 @@ Do not assume a feature exists merely because it is described here. Inspect the 
 
 ## 1.1 Product identity
 
-**MobiMeet AI — Personalized Multi-Agent Group Mobility Planning.**
+**PlanMeet AI — Personalized Multi-Agent Group Mobility Planning.**
 
-MobiMeet AI helps a group of people starting from different locations find a fair and practical common meetup location. Rather than requiring the group to choose a destination first, the system evaluates possible meetup locations using each participant's travel burden, transport mode, preferences and constraints.
+PlanMeet AI helps a group of people starting from different locations find a fair and practical common meetup location. Rather than requiring the group to choose a destination first, the system evaluates possible meetup locations using each participant's travel burden, transport mode, preferences and constraints.
 
 The system supports exactly two mutually exclusive transport modes:
 
@@ -54,9 +54,9 @@ The system supports exactly two mutually exclusive transport modes:
 
 A group chooses one mode when it is created. Every participant in that group must use the same mode. Mixed Metro/Bike groups are invalid.
 
-## 1.2 Evolution from MetroMeet AI
+## 1.2 Evolution from PlanMeet AI
 
-MobiMeet AI is an evolution of the existing MetroMeet AI project, not a clean-slate rewrite.
+PlanMeet AI is an evolution of the existing PlanMeet AI project, not a clean-slate rewrite.
 
 The existing baseline may include:
 - Bengaluru Metro network graph and station data.
@@ -80,7 +80,7 @@ Claude Code must verify every item against the repository and preserve working m
 
 When several people want to meet, each person may start from a different location and have different travel preferences. Choosing a meetup location informally can impose an unfair travel burden on some participants.
 
-MobiMeet AI should:
+PlanMeet AI should:
 - Evaluate the journey for every participant.
 - Compare candidate meetup locations.
 - Balance group convenience rather than optimizing only one person's journey.
@@ -97,7 +97,7 @@ MobiMeet AI should:
 5. Modularity: new lines, stations, routing providers, ML models and venue providers must be addable without rewriting the application.
 6. Privacy and security for participant locations and group details.
 7. Graceful degradation when external services fail.
-8. Preserve and extend the working MobiMeet baseline.
+8. Preserve and extend the working PlanMeet baseline.
 
 ---
 
@@ -141,7 +141,7 @@ MobiMeet AI should:
 
 # 3. Repository Audit — Mandatory First Step
 
-**Repository:** https://github.com/KunalMK25/MobiMeet  
+**Repository:** https://github.com/KunalMK25/PlanMeet  
 **Existing deployment:** https://metromeet-ai.vercel.app/
 
 The repository determines the current technical implementation.
@@ -269,7 +269,7 @@ Reject or safely handle expired/revoked invitations, closed groups, invalid mode
 
 ## 6.1 Purpose
 
-Calculate feasible journeys over the configured Bengaluru Metro network and evaluate candidate meetup stations for every participant. Reuse the existing MobiMeet graph and routing implementation wherever sound.
+Calculate feasible journeys over the configured Bengaluru Metro network and evaluate candidate meetup stations for every participant. Reuse the existing PlanMeet graph and routing implementation wherever sound.
 
 ## 6.2 Graph representation
 
@@ -503,7 +503,7 @@ Provide clear account/profile experience, Create Group, Metro/Bike selection, in
 
 ## 12.2 Metro map
 
-Preserve and improve the existing MobiMeet map where appropriate:
+Preserve and improve the existing PlanMeet map where appropriate:
 - Stations and lines.
 - Distinction between operational and planned sections.
 - Selected participant routes.
@@ -685,7 +685,7 @@ Test:
 
 ## 19.4 Regression tests
 
-Existing MobiMeet station search, map rendering, route display/calculations, fare/time calculations, places experience and fairness functionality must remain functional.
+Existing PlanMeet station search, map rendering, route display/calculations, fare/time calculations, places experience and fairness functionality must remain functional.
 
 ## 19.5 Build and verification
 
@@ -765,7 +765,7 @@ Complete regression/integration/end-to-end tests, security/privacy review, provi
 # 21. Acceptance Criteria
 
 ## 21.1 Existing baseline
-- Working MobiMeet features remain available.
+- Working PlanMeet features remain available.
 - Map and route experiences are not regressed.
 - Existing verification/build passes, or pre-existing failures are documented and not worsened.
 
@@ -878,10 +878,10 @@ Never report a feature complete if it is only a mockup, stub, hardcoded demonstr
 
 Treat this document as the product and engineering contract. Treat the GitHub repository as the authoritative record of the actual implementation.
 
-Start by auditing the repository and validating the current baseline. Then evolve MetroMeet AI into MobiMeet AI in dependency order, preserving working functionality. Implement feasible requirements end-to-end, test continuously, document decisions and blockers, and do not stop for routine approval between phases.
+Start by auditing the repository and validating the current baseline. Then evolve PlanMeet AI into PlanMeet AI in dependency order, preserving working functionality. Implement feasible requirements end-to-end, test continuously, document decisions and blockers, and do not stop for routine approval between phases.
 
 Use sound engineering judgment where details are unspecified. Ask only for decisions that cannot safely be inferred. Do not fabricate data, model results, operational metro status, provider capabilities or test outcomes.
 
 Do not commit or push until implementation is complete, acceptance checks pass, changes have been reviewed and the user authorizes the push.
 
-**The goal is a functioning, maintainable MobiMeet AI application—not merely a completed checklist or an impressive-looking prototype.**
+**The goal is a functioning, maintainable PlanMeet AI application—not merely a completed checklist or an impressive-looking prototype.**

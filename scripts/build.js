@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build.js — MobiMeet has no bundling step. It's a native ES
+ * build.js — PlanMeet has no bundling step. It's a native ES
  * modules app (browser-loaded via <script type="module">), so
  * "build" just assembles a clean, deployable dist/ folder: a copy
  * of index.html and src/, nothing transpiled or bundled.
@@ -25,7 +25,7 @@ cpSync(join(root, 'index.html'), join(dist, 'index.html'));
 console.log('→ Copying src/ ...');
 cpSync(join(root, 'src'), join(dist, 'src'), { recursive: true });
 
-console.log('→ Copying app/ (MobiMeet web app) and sw.js ...');
+console.log('→ Copying app/ (PlanMeet web app) and sw.js ...');
 cpSync(join(root, 'app'), join(dist, 'app'), { recursive: true });
 cpSync(join(root, 'sw.js'), join(dist, 'sw.js'));
 console.log('✔ Build complete → dist/');
