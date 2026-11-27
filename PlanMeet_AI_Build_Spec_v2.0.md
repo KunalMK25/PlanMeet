@@ -4,7 +4,7 @@
 **Date:** 13 November 2026  
 **Project:** PlanMeet AI (evolution of PlanMeet AI)  
 **Existing baseline repository:** https://github.com/KunalMK25/PlanMeet  
-**Existing deployment:** https://metromeet-ai.vercel.app/
+**Existing deployment:** https://planmeet-app.vercel.app/
 
 ---
 
@@ -142,7 +142,7 @@ PlanMeet AI should:
 # 3. Repository Audit — Mandatory First Step
 
 **Repository:** https://github.com/KunalMK25/PlanMeet  
-**Existing deployment:** https://metromeet-ai.vercel.app/
+**Existing deployment:** https://planmeet-app.vercel.app/
 
 The repository determines the current technical implementation.
 

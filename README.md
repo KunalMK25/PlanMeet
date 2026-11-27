@@ -1,6 +1,7 @@
 # 🚇🏍️ PlanMeet
 
 **Personalised group meetup planning for Bengaluru — by Metro or by bike.**
+**Live:** Quick Metro planner — <https://planmeet-app.vercel.app> · PlanMeet app — <https://planmeet-app.vercel.app/app>
 Everyone starts somewhere different. PlanMeet finds the meetup location where **nobody has to travel unfairly far**, shows each person's route, time and cost, explains *why* it chose that spot, and lets the group compare alternatives and "what-if" scenarios before confirming.
 
 It grew out of the original single-device Metro planner (still available at `/` as the **Quick Metro planner**, unchanged in behaviour) into a multi-user application: accounts, secure invitations, two transport modes, road-network routing, a deterministic fairness optimiser, venue discovery and optional LLM assistance that is never allowed to touch the numbers.

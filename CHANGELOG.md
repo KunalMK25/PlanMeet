@@ -9,6 +9,7 @@ package.
 
 ## [Unreleased] — PlanMeet (7.0.0-dev)
 ### Added
+- Public deployment moved to `planmeet-app.vercel.app` (Quick Metro planner at `/`, PlanMeet app at `/app`).
 - Multi-user PlanMeet app (`/app/`) with accounts, profiles, groups, secure invitations, participant agents and a coordinator.
 - Transport-agnostic fairness optimiser (Jain index, five strategies, hard limits) with Metro and Bike engines; Bike uses an OSRM-compatible provider, bounded candidate refinement, route geometry and opt-in fuel estimates.
 - Versioned plans, confirmation without overwrite, what-if scenarios, venue discovery, plan-grounded chat, optional server-side LLM features with verified output.
